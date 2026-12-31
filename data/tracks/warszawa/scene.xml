@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<scene>
+  <track model="track.spm" x="0" y="0" z="0"/>
+  <default-start forwards-distance="1.5" sidewards-distance="3.0" upwards-distance="0.1" karts-per-row="2"/>
+  <sun xyz="-200 165 90" ambient="120 120 135" sun-specular="255 225 190" sun-diffuse="255 222 185" fog="true" fog-color="205 188 195" fog-density="0.0012" fog-start="120.0" fog-end="650.0"/>
+  <sky-color rgb="104 148 214"/>
+  <item x="5.05" y="0.81" z="192.27"/>
+  <item x="9.12" y="0.81" z="191.24"/>
+  <item x="13.19" y="0.81" z="190.21"/>
+  <item x="242.32" y="0.60" z="152.80"/>
+  <item x="238.27" y="0.60" z="151.68"/>
+  <item x="234.22" y="0.60" z="150.56"/>
+  <item x="187.11" y="6.40" z="-176.77"/>
+  <item x="185.42" y="6.40" z="-172.92"/>
+  <item x="183.73" y="6.40" z="-169.07"/>
+  <item x="-31.09" y="0.60" z="-85.78"/>
+  <item x="-27.00" y="0.60" z="-86.73"/>
+  <item x="-22.91" y="0.60" z="-87.67"/>
+  <big-nitro x="-4.86" y="0.46" z="87.00"/>
+  <small-nitro x="40.68" y="1.29" z="233.76"/>
+  <big-nitro x="187.41" y="1.24" z="233.23"/>
+  <small-nitro x="247.15" y="0.40" z="80.06"/>
+  <big-nitro x="248.42" y="3.73" z="-107.64"/>
+  <small-nitro x="125.29" y="6.10" z="-182.54"/>
+  <big-nitro x="-13.27" y="1.36" z="-130.32"/>
+  <small-nitro x="-8.80" y="0.47" z="-43.61"/>
+  <banana x="133.54" y="1.80" z="247.39"/>
+  <banana x="251.96" y="1.06" z="-49.26"/>
+  <banana x="38.14" y="2.63" z="-157.54"/>
+  <checks>
+    <check-lap kind="lap" same-group="0" other-ids="1" active="false"/>
+    <check-line kind="activate" p1="219.73 218.62" p2="200.27 201.38" min-height="-0.60" same-group="1" other-ids="2" active="true"/>
+    <check-line kind="activate" p1="146.91 -197.86" p2="143.09 -172.14" min-height="5.00" same-group="2" other-ids="0" active="false"/>
+  </checks>
+</scene>

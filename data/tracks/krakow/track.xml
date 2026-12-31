@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<track name                   = "Kraków"
+       version                = "7"
+       groups                 = "standard"
+       designer               = "Polish Cities Pack"
+       screenshot             = "screenshot.png"
+       smooth-normals         = "true"
+       default-number-of-laps = "3">
+</track>

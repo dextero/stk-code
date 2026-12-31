@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<materials>
+  <material name="krk_road.png" clamping="N"/>
+  <material name="krk_start.png" clamping="N"/>
+  <material name="krk_curb.png" clamping="N"/>
+  <material name="krk_wall.png" clamping="N"/>
+  <material name="krk_ground.png" clamping="N" slowdown-time="1.0" max-speed="0.7"/>
+  <material name="krk_water.png" clamping="N" reset="Y" graphical-effect="none"/>
+  <material name="krk_sand.png" clamping="N" slowdown-time="1.0" max-speed="0.8"/>
+  <material name="krk_building_a.png" clamping="N"/>
+  <material name="krk_building_b.png" clamping="N"/>
+  <material name="krk_glass.png" clamping="N"/>
+  <material name="krk_landmark.png" clamping="N"/>
+  <material name="krk_roof.png" clamping="N"/>
+  <material name="krk_bark.png" clamping="N"/>
+  <material name="krk_foliage.png" clamping="N"/>
+  <material name="krk_arch.png" clamping="N"/>
+</materials>
