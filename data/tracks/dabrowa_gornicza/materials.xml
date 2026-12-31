@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<materials>
+  <material name="dg_road.png" clamping="N"/>
+  <material name="dg_start.png" clamping="N"/>
+  <material name="dg_curb.png" clamping="N"/>
+  <material name="dg_wall.png" clamping="N"/>
+  <material name="dg_ground.png" clamping="N" slowdown-time="1.0" max-speed="0.7"/>
+  <material name="dg_water.png" clamping="N" reset="Y" graphical-effect="none"/>
+  <material name="dg_sand.png" clamping="N" slowdown-time="1.0" max-speed="0.8"/>
+  <material name="dg_building_a.png" clamping="N"/>
+  <material name="dg_building_b.png" clamping="N"/>
+  <material name="dg_glass.png" clamping="N"/>
+  <material name="dg_landmark.png" clamping="N"/>
+  <material name="dg_roof.png" clamping="N"/>
+  <material name="dg_bark.png" clamping="N"/>
+  <material name="dg_foliage.png" clamping="N"/>
+  <material name="dg_arch.png" clamping="N"/>
+</materials>

@@ -286,6 +286,24 @@ private:
     /** Name of the hat to use for this kart. "" if no hat. */
     std::string m_hat_name;
 
+    /** Optional billboard image file to display over the driver's head. */
+    std::string m_face_billboard_file;
+
+    /** Optional bone name to attach the face billboard to (falls back to m_hat_bone). */
+    std::string m_face_billboard_bone;
+
+    /** Size (width, height) of the face billboard in world units. */
+    core::vector2df m_face_billboard_size;
+
+    /** Offset applied to the face billboard anchor in kart object space. */
+    core::vector3df m_face_billboard_offset;
+
+    /** Explicit anchor position for the face billboard in kart object space. */
+    core::vector3df m_face_billboard_position;
+
+    /** True if an explicit position was provided for the face billboard. */
+    bool m_has_face_billboard_position;
+
     /** Value used to indicate undefined entries. */
     static float UNDEFINED;
 

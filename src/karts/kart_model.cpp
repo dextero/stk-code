@@ -130,6 +130,10 @@ KartModel::KartModel(bool is_master)
     m_mesh       = NULL;
     m_hat_mesh   = NULL;
     m_hat_location = NULL;
+    m_face_billboard_size = core::vector2df(0.75f, 0.75f);
+    m_face_billboard_offset = core::vector3df(0.0f, -0.15f, 0.0f);
+    m_face_billboard_position = core::vector3df(0.0f, 0.0f, 0.0f);
+    m_has_face_billboard_position = false;
 
     for(unsigned int i=0; i<4; i++)
     {
@@ -250,6 +254,16 @@ void KartModel::loadInfo(const XMLNode &node)
     if (const XMLNode* exhaust = node.getNode("exhaust"))
     {
         exhaust->get("file", &m_exhaust_xml);
+    }
+
+    if (const XMLNode* face_node = node.getNode("face-billboard"))
+    {
+        face_node->get("file", &m_face_billboard_file);
+        face_node->get("size", &m_face_billboard_size);
+        face_node->get("offset", &m_face_billboard_offset);
+        face_node->get("bone", &m_face_billboard_bone);
+        if (face_node->get("position", &m_face_billboard_position))
+            m_has_face_billboard_position = true;
     }
 }   // loadInfo
 
@@ -377,6 +391,12 @@ KartModel* KartModel::makeCopy(std::shared_ptr<GE::GERenderInfo> ri)
     km->m_animated_node         = NULL;
     km->m_hat_name              = m_hat_name;
     km->m_hat_bone              = m_hat_bone;
+    km->m_face_billboard_file   = m_face_billboard_file;
+    km->m_face_billboard_bone   = m_face_billboard_bone;
+    km->m_face_billboard_size   = m_face_billboard_size;
+    km->m_face_billboard_offset = m_face_billboard_offset;
+    km->m_face_billboard_position     = m_face_billboard_position;
+    km->m_has_face_billboard_position = m_has_face_billboard_position;
     km->m_support_colorization  = m_support_colorization;
     km->m_render_info           = ri;
     km->m_inverse_bone_matrices = m_inverse_bone_matrices;
@@ -588,6 +608,59 @@ scene::ISceneNode* KartModel::attachModel(bool animated_models, bool human_playe
         configNode(node, *m_hat_location, bone_attachment ?
                 getInverseBoneMatrix(m_hat_bone) : core::matrix4());
         file_manager->popTextureSearchPath();
+    }
+
+    // Attach optional face billboard over the driver's head
+    if (!m_face_billboard_file.empty() && !GUIEngine::isNoGraphics())
+    {
+        std::string face_tex_path = m_face_billboard_file;
+        const bool is_absolute =
+            (!face_tex_path.empty() && face_tex_path[0] == '/') ||
+            (face_tex_path.size() > 1 && face_tex_path[1] == ':');
+        if (!is_absolute && m_kart_properties)
+        {
+            face_tex_path = m_kart_properties->getKartDir() + face_tex_path;
+        }
+
+        if (!file_manager->fileExists(face_tex_path))
+        {
+            Log::warn("KartModel", "Face billboard texture '%s' not found.",
+                face_tex_path.c_str());
+        }
+        else
+        {
+            core::vector3df face_pos(0.0f, m_kart_highest_point - 0.35f, 0.0f);
+            if (m_has_face_billboard_position)
+                face_pos = m_face_billboard_position;
+            else if (m_hat_location)
+                face_pos = m_hat_location->getTranslation();
+            face_pos += m_face_billboard_offset;
+
+            const std::string& face_bone = m_face_billboard_bone.empty()
+                ? m_hat_bone : m_face_billboard_bone;
+            scene::ISceneNode* parent = node;
+            if (m_animated_node && m_version >= 3 && !face_bone.empty())
+            {
+                if (scene::ISceneNode* joint =
+                        m_animated_node->getJointNode(face_bone.c_str()))
+                {
+                    parent = joint;
+                    getInverseBoneMatrix(face_bone).transformVect(face_pos);
+                }
+            }
+
+            scene::ISceneNode* face_node = irr_driver->addBillboard(
+                core::dimension2df(m_face_billboard_size.X,
+                                   m_face_billboard_size.Y),
+                face_tex_path, parent);
+            if (face_node)
+            {
+                face_node->setPosition(face_pos);
+#ifdef DEBUG
+                face_node->setName("face-billboard");
+#endif
+            }
+        }
     }
 
     if (animated_models)
